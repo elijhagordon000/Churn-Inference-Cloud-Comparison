@@ -24,7 +24,7 @@ model.load_state_dict(
 model.eval()
 
 def predict_customer(customer):
-
+    
     # Raw customer -> 38 processed features
     processed_customer = preprocess_customer(customer)
 

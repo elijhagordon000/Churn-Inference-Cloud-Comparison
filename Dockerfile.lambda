@@ -1,0 +1,16 @@
+FROM python:3.11-slim
+
+WORKDIR /function
+
+COPY requirements.txt .
+
+RUN pip install --no-cache-dir -r requirements.txt
+RUN pip install --no-cache-dir awslambdaric
+
+COPY inference ./inference
+COPY models ./models
+COPY lambda_app ./lambda_app
+
+ENTRYPOINT ["/usr/local/bin/python", "-m", "awslambdaric"]
+
+CMD ["lambda_app.lambda_function.handler"]
